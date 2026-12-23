@@ -48,7 +48,7 @@
   },
   "homepage": "https://github.com/Sv443-Network/UserUtils",
   "dependencies": {
-    "@sv443-network/coreutils": "3.9.0",
+    "@sv443-network/coreutils": "3.10.0",
     "nanoevents": "9.1.0"
   },
   "devDependencies": {
@@ -66,7 +66,7 @@
     "@typescript-eslint/utils": "8.54.0",
     "@vitest/coverage-v8": "3.2.4",
     "concurrently": "8.2.2",
-    "eslint": "9.39.2",
+    "eslint": "10.16.0",
     "express": "4.22.1",
     "globals": "15.15.0",
     "jsdom": "26.1.0",
