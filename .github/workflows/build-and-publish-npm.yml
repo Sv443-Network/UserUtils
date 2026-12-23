@@ -68,11 +68,6 @@ jobs:
       - name: Build package
         run: pnpm build
 
-      - name: Prepare version info
-        run: |
-          npx changeset add --empty
-          npx changeset status --output=changeset-version.ignore.json
-
       - name: Get library version
         id: get_lib_version
         run: |
@@ -83,6 +78,7 @@ jobs:
         id: get_release_version
         continue-on-error: true
         run: |
+          npx changeset status --output=changeset-version.ignore.json
           RELEASE_VERSION=$(node tools/get-changeset-version.mjs)
           echo "RELEASE_VERSION=$RELEASE_VERSION" >> $GITHUB_OUTPUT
 
