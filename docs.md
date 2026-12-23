@@ -104,18 +104,22 @@ Some features require the `@run-at` or `@grant` directives to be tweaked in the 
     - 🟧 [`class DataStore`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-datastore) - The main class for the data store
       - 🔷 [`type DataStoreOptions`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-datastoreoptions) - Options for the data store
       - 🔷 [`type DataMigrationsDict`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-datamigrationsdict) - Dictionary of data migration functions
+      - 🔷 [`type DataStoreData`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-datastoredata) - The type of the serializable data
+      - 🔷 [`type DataStoreEventMap`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-datastoreeventmap) - Map of DataStore events
     - 🟧 [`class DataStoreSerializer`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-datastoreserializer) - Serializes and deserializes data for multiple DataStore instances
       - 🔷 [`type DataStoreSerializerOptions`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-datastoreserializeroptions) - Options for the DataStoreSerializer
       - 🔷 [`type LoadStoresDataResult`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-loadstoresdataresult) - Result of calling [`loadStoresData()`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#datastoreserializer-loadstoresdata)
       - 🔷 [`type SerializedDataStore`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-serializeddatastore) - Meta object and serialized data of a DataStore instance
       - 🔷 [`type StoreFilter`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-storefilter) - Filter for selecting data stores
-    - 🟧 [`class DataStoreEngine`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-datastoreengine) - Base class for DataStore storage engines, which handle the data storage
+    - 🟧 [`class DataStoreEngine`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-datastoreengine) - Base class for abstracting data storage into multiple instances
       - 🔷 [`type DataStoreEngineDSOptions`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-datastoreenginedsoptions) - Reduced version of [`DataStoreOptions`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-datastoreoptions)
     - [Storage Engines:](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#storage-engines)
       - 🟧 [`class BrowserStorageEngine`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-browserstorageengine) - Storage engine for browser environments (localStorage, sessionStorage)
         - 🔷 [`type BrowserStorageEngineOptions`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#browserstorageengineoptions) - Options for the browser storage engine
       - 🟧 [`class FileStorageEngine`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-FileStorageEngine) - File-based storage engine for Node.js and Deno
         - 🔷 [`type FileStorageEngineOptions`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#FileStorageEngineoptions) - Options for the file storage engine
+      - 🟧 [`class IndexedDBStorageEngine`](./docs.md#class-indexeddbstorageengine) - Storage engine for the IndexedDB in browser environments (can store more than just JSON)
+        - 🔷 [`type IndexedDBStorageEngineOptions`](./docs.md#indexeddbstorageengineoptions) - Options for the IndexedDB storage engine
   - [**Debouncer:**](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#debouncer)
     - 🟣 [`function debounce()`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#function-debounce) - Function wrapper for the [`Debouncer` class](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-debouncer)
     - 🟧 [`class Debouncer`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-debouncer) - Class that manages listeners whose calls are rate-limited
@@ -126,8 +130,11 @@ Some features require the `@run-at` or `@grant` directives to be tweaked in the 
     - 🟧 [`class DatedError`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-datederror) - Base error class with a `date` property
       - 🟧 [`class ChecksumMismatchError`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-checksummismatcherror) - Error thrown when two checksums don't match
       - 🟧 [`class CustomError`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-customerror) - Custom error with a configurable name for one-off situations
+      - 🟧 [`class DataLoadError`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-dataloaderror) - Error while loading or fetching data
       - 🟧 [`class MigrationError`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-migrationerror) - Error thrown in a failed data migration
       - 🟧 [`class ValidationError`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-validationerror) - Error while validating data
+      - 🟧 [`class ScriptContextError`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-scriptcontexterror) - Error related to execution context, like unsupported features
+      - 🟧 [`class NetworkError`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-networkerror) - Generic networking error
   - [**Math:**](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#math)
     - 🟣 [`function bitSetHas()`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#function-bitsethas) - Checks if a bit is set in a bitset
     - 🟣 [`function clamp()`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#function-clamp) - Clamps a number between a given range
@@ -161,7 +168,7 @@ Some features require the `@run-at` or `@grant` directives to be tweaked in the 
       - 🔷 [`type NanoEmitterOptions`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-nanoemitteroptions) - Options for the [`NanoEmitter` class](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-nanoemitter)
   - [**PicoEmitter:**](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#picoemitter)
     - 🟧 [`class PicoEmitter`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-picoemitter) - Even simpler event emitter purely for bootstrapping event-emitting classes in OOP.
-      - 🔷 [`type PicoEmitterOptions`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-picoemitteroptions) - Options for the [`PicoEmitter` class](./docs.md#class-picoemitter)
+      - 🔷 [`type PicoEmitterOptions`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-picoemitteroptions) - Options for the [`PicoEmitter` class](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#class-picoemitter)
   - [**Text:**](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#text)
     - 🟣 [`function autoPlural()`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#function-autoplural) - Turns the given term into its plural form, depending on the given number or list length
     - 🟣 [`function capitalize()`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#function-capitalize) - Capitalizes the first letter of the given string
@@ -172,7 +179,7 @@ Some features require the `@run-at` or `@grant` directives to be tweaked in the 
     - 🟣 [`function secsToTimeStr()`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#function-secstotimestr) - Turns the given number of seconds into a string in the format `(hh:)mm:ss` with intelligent zero-padding
     - 🟣 [`function createTable()`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#function-createtable) - Creates an ASCII table string from the given rows
       - 🟩 [`const defaultTableLineCharset`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#const-defaulttablelinecharset) - Default line characters for the table
-      - 🔷 [`type TableOptions`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-tableoptions) - Options for the [`createTable()`](./docs.md#function-createtable) function
+      - 🔷 [`type TableOptions`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-tableoptions) - Options for the [`createTable()`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#function-createtable) function
       - 🔷 [`type TableLineStyle`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-tablelinestyle) - The line style to use for the table border
       - 🔷 [`type TableColumnAlign`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-tablecolumnalign) - The alignment mode for a column
       - 🔷 [`type TableLineCharset`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-tablelinecharset) - The full charset used for table line characters
@@ -203,6 +210,7 @@ Some features require the `@run-at` or `@grant` directives to be tweaked in the 
     - 🔷 [`type StringGen`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-stringgen) - A value that can be either of type string, or a sync or async function that returns a string
     - 🔷 [`type ValueGen`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-valuegen) - A value that can be either the generic type T, or a sync or async function that returns T
     - 🔷 [`type Stringifiable`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-stringifiable) - Any value that can be implicitly converted to a string
+    - 🔷 [`type ExtractKeysOfType`](https://github.com/Sv443-Network/CoreUtils/blob/main/docs.md#type-extractkeysoftype) - Creates a union of all property keys of the given object type whose values are of the given type
 
 > [!NOTE]  
 > 🟣 = function  
